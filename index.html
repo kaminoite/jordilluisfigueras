@@ -1,140 +1,117 @@
-<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd">
-<html xmlns="http://www.w3.org/1999/xhtml">
-<meta charset="utf-8">
+<!DOCTYPE html>
+<html lang="en">
 <head>
-<meta name="description" content="Website short description." />
-<meta name="keywords" content="website main keywords" />
-<meta http-equiv="Content-Type" content="text/html; charset=UTF-8"/>
-<title>Jordi-Llu&iacute;s Figueras website</title>
-<link href="style.css" rel="stylesheet" type="text/css" />
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Jordi-Lluís Figueras</title>
+  <link href="style.css" rel="stylesheet" />
+  <style>
+    #header { margin: 0; }
+    .content, .menu { box-sizing: border-box; }
+    .content { width: 74%; text-align: left; line-height: 1.5; }
+    .menu { width: 24%; }
+    .menu img { width: 100%; height: auto; margin-bottom: 1em; }
+    .menu_title { margin: 0; }
+    .events { padding-left: 1.25em; }
+    .events li { margin-bottom: 0.5em; }
+    summary { cursor: pointer; font-weight: bold; }
+    @media(max-width: 700px)
+    {
+      #container { width: 95%; }
+      .content, .menu { float: none; width: 100%; padding: 0 1rem; }
+      .menu { margin-top: 2rem; border-left: 0; }
+      .menu img { max-width: 10rem; }
+    }
+  </style>
 </head>
-
 <body>
+  <div id="container">
+    <h1 id="header">Jordi-Lluís Figueras</h1>
+    <div id="sub_header" lang="sv">Många bäckar små gör en stor å</div>
+    <div id="main_content_top"></div>
+    <div id="main_content">
+      <main class="content">
+        <h2>About me</h2>
+        <p>
+          I am a Serra Húnter Senior at the Department of Mathematics, Universitat Politècnica de Catalunya (UPC).
+          I work on dynamical systems, with interests in Hamiltonian systems, celestial mechanics, and partial differential equations.
+          One of my main interests is computer-assisted proof.
+        </p>
+        <p>
+          For an introduction to my work, see my <a href="./Linkoping_Nov24.pdf" class="menu_link">talk on the Sun–Jupiter–Saturn problem</a>
+          (Linköping, 2024) or browse my <a href="./publications.html" class="menu_link">publications</a>.
+          I’ve also written about <a href="./preprints/usingGenAI.pdf" class="menu_link">authorship, plagiarism, and generative AI in mathematical research</a>.
+        </p>
+        <p>
+          <strong>1–24 December</strong> · <a href="./Calendari_Estalmat/index.html" class="menu_link" lang="ca">Calendari d’Advent Estalmat 2026</a> — a new maths challenge each day.
+        </p>
 
-<div id="container">
+        <h2>Upcoming events</h2>
+        <ul class="events">
+          <li><strong>2 December 2026, 14:30</strong> · <a href="./ReadingGroupUBUPCPositiveMetricEntropy/index.html" class="menu_link">UB–UPC reading seminar on positive metric entropy</a> (third meeting), led by Kostiantyn Drach, Universitat de Barcelona.</li>
+          <li><strong>12 December 2026</strong> · Estalmat, UPC, Barcelona.</li>
+          <li><strong>16 December 2026</strong> · PhD defense committee, ICMAT, Madrid.</li>
+          <li><strong>13 January 2027</strong> · Talk at the UB–UPC DSG seminar, Barcelona.</li>
+          <li>
+            <strong>27 January – 17 February 2027</strong> · <a href="https://formacio.ice.upc.edu/cat/estudis/formacio/curs/739970/taller-lean-mathematical-research-teaching-collaborative-workshop/" class="menu_link" lang="ca">Taller col·laboratiu de Lean per a la recerca i docència matemàtica</a>, co-organized with Joaquim Puig.<br />
+            27 January at the FME, UPC, Barcelona; 3, 10 and 17 February online via ICE, UPC. All sessions 14:00–16:00.
+          </li>
+          <li><strong>27 February 2027</strong> · Estalmat, UPC, Barcelona.</li>
+          <li><strong>24 April 2027</strong> · Estalmat, UPC, Barcelona.</li>
+          <li><strong>23–28 May 2027</strong> · Workshop: “Reliable Scientific Machine Learning for PDEs – Certification, Adaptivity and Efficiency”, Speinshart Scientific Center for AI and SuperTech, Nuremberg, Germany.</li>
+        </ul>
 
-<div id="header">Jordi-Llu&iacute;s Figueras personal website</div>
+        <details>
+          <summary>Past events</summary>
+          <ul class="events">
+            <li>25 November 2026, 16:00 · <a href="./ReadingGroupUBUPCPositiveMetricEntropy/index.html" class="menu_link">UB–UPC reading seminar on positive metric entropy</a> (second meeting), Aula T2, Universitat de Barcelona.</li>
+            <li>18 November 2026 · First reading seminar on positive metric entropy, UB–UPC DSG seminar, Barcelona.</li>
+            <li>14 November 2026 · Estalmat, UPC, Barcelona.</li>
+            <li>21 October 2026 · Panel on AI research and mathematics, UPC, Barcelona.</li>
+            <li>20–26 September 2026 · Lectures at the XXVII International Workshop for Young Mathematicians, Dynamical Systems, Kraków, Poland. <a href="./undervisning/numericsAndValidationOfKAMTori/index.html" class="menu_link">Course materials</a>.</li>
+            <li>3 September 2026 · Trobada Sistemes Dinàmics UPC, Barcelona.</li>
+            <li>20–26 July 2026 · PhD defense committee, Nazarbayev University, Kazakhstan.</li>
+            <li>6–10 July 2026 · Attendance and talk at the AIMS conference, Athens, Greece.</li>
+            <li>20 March 2026 · Lecture on using AI in teaching (and research), Uppsala University, Sweden.</li>
+            <li>9–13 March 2026 · Visit to UPC and UB, Barcelona.</li>
+            <li>6 March 2026 · Research meeting with mathematics students, Uppsala University, Sweden.</li>
+            <li>26 November 2025 · Public lecture, Uppsala Amatörastronomer, Uppsala, Sweden.</li>
+            <li>21 November 2025 · Thesis information, Uppsala University, Sweden.</li>
+            <li>10 September 2025 · Public lecture, 13x13 Uppsala lectures, Uppsala, Sweden.</li>
+          </ul>
+        </details>
+      </main>
 
-<div id="sub_header">
-Många bäckar små gör en stor å<br />
-<span lang="es">Demuestra con ChatGPT lo que no has sabido entender como un hombre</span>
-</div>
-
-<div id="main_content_top"></div>
-
-<div id="main_content">
-
-<div class="content">
-<h2>Who I am</h2>
-<p>
-I am a Serra H&uacute;nter Senior at the Department of Mathematics, Universitat Polit&egrave;cnica de Catalunya (UPC).
-</p>
-<h2>My research</h2>
-<p>
-My research focuses on dynamical systems, Hamiltonian systems, celestial mechanics, PDEs, and computer-assisted proofs. I am also interested in the use of AI and large language models in mathematical research and learning, both as practical tools and as subjects of methodological and ethical reflection. You can find a list of my publications <a href="./publications.html" class="menu_link">here</a>.
-</p>
-<p>
-A general talk I gave in Link&ouml;ping in November 2024 about the Sun-Jupiter-Saturn problem can be found <a href="./Linkoping_Nov24.pdf" class="menu_link">here</a>.
-</p>
-
-<h2>AI, LLMs, and mathematical research</h2>
-<p>
-I am particularly interested in the interplay between computer-assisted proofs, formal proofs, and LLMs. I see this as a promising direction for mathematical research: computer-assisted proofs already provide rigorous numerical and algorithmic validation, formal proofs provide machine-checkable logical certification, and LLMs may help bridge human mathematical reasoning with these computational frameworks.
-</p>
-<p>
-More broadly, I am interested in the use of AI and large language models in research and learning, especially in mathematics. This includes questions of authorship, plagiarism, research practice, and how generative AI tools can support understanding, writing, exploration, and teaching without replacing mathematical responsibility, precision, or proof. For a concrete teaching-oriented example, see the <a href="./AI/TeachingDay/index.html" class="menu_link">Workshop on AI in teaching</a>.
-</p>
-<p>
-See the preprint <a href="./preprints/usingGenAI.pdf" class="menu_link"><em>Authorship, Plagiarism, and Generative AI in Mathematical Research</em></a>, or visit the <a href="./publications.html" class="menu_link">publications page</a>.
-</p>
-
-<h2>Estalmat Advent calendar</h2>
-<p>
-Try a new maths challenge each day from 1 to 24 December in the <a href="./Calendari_Estalmat/index.html" class="menu_link">Calendari d’Advent Estalmat 2026</a>.
-</p>
-
-<h2>Future: Trips, talks and attendances</h2>
-<ul>
-<li><s>10-September-2025: (Public Lecture) 13x13 Uppsala lectures, Uppsala, Sweden.</s></li>
-<li><s>21-November-2025: Thesis information, Uppsala University, Uppsala, Sweden.</s></li>
-<li><s>26-November-2025: (Public Lecture) Uppsala Amat&ouml;rastronomer, Uppsala, Sweden.</s></li>
-<li><s>06-March-2026: (Talk) Research-meeting with math students, Uppsala University, Sweden.</s></li>
-<li><s>09-13-March-2026: (Visit) UPC and UB, Barcelona, Spain.</s></li>
-<li><s>20-March-2026: (Lecture) Using AI in teaching (and research), Uppsala University, Uppsala, Sweden.</s></li>
-<li><s>06-10-July-2026: (Attendance and Talk) AIMS conference, Athens, Greece.</s></li>
-<li><s>20-26-July-2026: (Committee) PhD defense, Nazarbayev University, Kazakhstan.</s></li>
-<li><s>03 September 2026: (Meeting) Trobada Sistemes Dinamics UPC, UPC, Barcelona.</s></li>
-<li><s>20-26-September-2026: (Lectures) XXVII International Workshop for Young Mathematicians, Dynamical Systems, Krakow, Poland. <a href="./undervisning/numericsAndValidationOfKAMTori/index.html" class="menu_link">Course materials</a>.</s></li>
-<li><s>21-October-2026: (Panel) AI research and Math, UPC, Barcleona, Spain.</s></li>
-<li><s>14 November 2026: Estalmat, UPC, Barcelona, Spain.</s></li>
-<li><s>18 November 2026: Reading seminar Positive metric entropy, UB-UPC DSG seminar, Barcelona, Spain.</s></li>
-<li><s>25 November 2026, 16:00: <a href="./ReadingGroupUBUPCPositiveMetricEntropy/index.html" class="menu_link">UB&ndash;UPC reading seminar on positive metric entropy</a> (second meeting), Aula T2, Universitat de Barcelona.</s></li>
-<li>2 December 2026, 14:30: <a href="./ReadingGroupUBUPCPositiveMetricEntropy/index.html" class="menu_link">UB&ndash;UPC reading seminar on positive metric entropy</a> (third meeting, led by Kostiantyn Drach), Universitat de Barcelona.</li>
-<li>12 December 2026: Estalmat, UPC, Barcelona, Spain.</li>
-<li>16 December 2026: (Committee) PhD defense, ICMAT, Madrid, Spain.</li>
-<li>13 January 2027: (Talk) UB-UPC DSG seminar, Barcelona, Spain.</li>
-<li>27 January 2027, 14:00&ndash;16:00: (Co-organizer with Joaquim Puig) <a href="https://formacio.ice.upc.edu/cat/estudis/formacio/curs/739970/taller-lean-mathematical-research-teaching-collaborative-workshop/" class="menu_link">Taller col·laboratiu de Lean per a la recerca i docència matemàtica</a> &mdash; Day I, in-situ at the FME, UPC, Barcelona.</li>
-<li>3 February 2027, 14:00&ndash;16:00: (Co-organizer with Joaquim Puig) <a href="https://formacio.ice.upc.edu/cat/estudis/formacio/curs/739970/taller-lean-mathematical-research-teaching-collaborative-workshop/" class="menu_link">Taller col·laboratiu de Lean per a la recerca i docència matemàtica</a> &mdash; Day II, online, ICE, UPC.</li>
-<li>10 February 2027, 14:00&ndash;16:00: (Co-organizer with Joaquim Puig) <a href="https://formacio.ice.upc.edu/cat/estudis/formacio/curs/739970/taller-lean-mathematical-research-teaching-collaborative-workshop/" class="menu_link">Taller col·laboratiu de Lean per a la recerca i docència matemàtica</a> &mdash; Day III, online, ICE, UPC.</li>
-<li>17 February 2027, 14:00&ndash;16:00: (Co-organizer with Joaquim Puig) <a href="https://formacio.ice.upc.edu/cat/estudis/formacio/curs/739970/taller-lean-mathematical-research-teaching-collaborative-workshop/" class="menu_link">Taller col·laboratiu de Lean per a la recerca i docència matemàtica</a> &mdash; Day IV, online, ICE, UPC.</li>
-<li>27 February 2027: Estalmat, UPC, Barcelona, Spain.</li>
-<li>24 April 2027: Estalmat, UPC, Barcelona, Spain.</li>
-<li>23-28-May-2027: (Workshop) &ldquo;Reliable Scientific Machine Learning for PDEs - Certification, Adaptivity and Efficiency&rdquo;, Speinshart Scientific Center for AI and SuperTech, Nuremberg, Germany.</li>
-</ul>
-</div>
-
-
-<div class="menu">
-<img style="width:100%;height=auto" src="./images/JLFigueras.jpeg" align="right">
-(A picture of myself)
-<p>
-</p>
-<div class="menu_title">Research</div>
-<ul>
-<li><a href="./publications.html" class="menu_link">Publications</a></li>
-<li><a href="./ReadingGroupUBUPCPositiveMetricEntropy/index.html" class="menu_link">UB&ndash;UPC reading seminar on positive metric entropy</a></li>
-<li><a href="./fftw_tutorial/index.html" class="menu_link">How to use FFTW3 (2010)</a></li>
-<li><a href="./lib_TorKam_2.0.0.tar.gz" class="menu_link">Library used for manipulating tori</a></li>
-</ul>
-<div class="menu_title">Learning</div>
-<ul>
-<li><a href="./undervisning/numericsAndValidationOfKAMTori/index.html" class="menu_link">Numerics and validation of KAM tori</a><br />PhD course &middot; Krak&oacute;w, September 2026</li>
-  <!--<li><a href="./skola/index.html" class="menu_link">PRAO och Scratch</a></li>-->
-<li><a href="./undervisning/modellingComplexSystemsUUVT2026/index.html" class="menu_link">Modelling Complex Systems (Uppsala University, Spring 2026)</a></li>
-<li><a href="./undervisning/arbetsblad.html" class="menu_link">Arbetsblad</a></li>
-</ul>
-<div class="menu_title">AI: research and teaching</div>
-<ul>
-<li><a href="./AI/TeachingDay/index.html" class="menu_link">Workshop on AI in teaching</a></li>
-</ul>
-<!---<div class="menu_title">Working Title</div>
-<ul>
-<li><a href="./posts/index.html" class="menu_link">Posts</a></li>
-</ul>--->
-<div class="menu_title">Miscellanea</div>
-<ul>
-<li><a href="./Calendari_Estalmat/index.html" class="menu_link">Calendari d’Advent Estalmat 2026</a></li>
-<li><a href="./spain-study-map/index.html" class="menu_link">Spain Study Map</a></li>
-<li><a href="./voronoi/voronoi_gcd.html" class="menu_link">Voronoi diagram</a></li>
-<li><a href="./primebble/index.html" class="menu_link">Primebble</a></li>
-<li><a href="./miscellanea/generador-fitxes/index.html" class="menu_link">Generador de fitxes de lectura</a></li>
-<li><a href="./interesting/index.html" class="menu_link">Interesting websites</a></li>
-</ul>
-</div>
-
-
-
-<div id="clear"></div>
-
-</div>
-
-<div id="main_content_bottom">
-</div>
-
-<div id="footer"><strong>Last update: 2026-11-30</strong> | Jordi-Llu&iacute;s Figueras</div>
-
-</div>
-
+      <aside class="menu">
+        <img src="./images/JLFigueras.jpeg" alt="Jordi-Lluís Figueras" />
+        <h2 class="menu_title">Research</h2>
+        <ul>
+          <li><a href="./publications.html" class="menu_link">Publications</a></li>
+          <li><a href="./ReadingGroupUBUPCPositiveMetricEntropy/index.html" class="menu_link">UB–UPC reading seminar on positive metric entropy</a></li>
+          <li><a href="./fftw_tutorial/index.html" class="menu_link">How to use FFTW3 (2010)</a></li>
+          <li><a href="./lib_TorKam_2.0.0.tar.gz" class="menu_link">Library for manipulating tori</a></li>
+        </ul>
+        <h2 class="menu_title">Teaching</h2>
+        <ul>
+          <li><a href="./undervisning/numericsAndValidationOfKAMTori/index.html" class="menu_link">Numerics and validation of KAM tori</a><br />PhD course · Kraków, September 2026</li>
+          <li><a href="./undervisning/modellingComplexSystemsUUVT2026/index.html" class="menu_link">Modelling Complex Systems</a><br />Uppsala University, Spring 2026</li>
+          <li><a href="./undervisning/arbetsblad.html" class="menu_link">Arbetsblad</a></li>
+          <li><a href="./AI/TeachingDay/index.html" class="menu_link">Workshop on AI in teaching</a></li>
+        </ul>
+        <h2 class="menu_title">Miscellanea</h2>
+        <ul>
+          <li><a href="./Calendari_Estalmat/index.html" class="menu_link">Calendari d’Advent Estalmat 2026</a></li>
+          <li><a href="./spain-study-map/index.html" class="menu_link">Spain Study Map</a></li>
+          <li><a href="./voronoi/voronoi_gcd.html" class="menu_link">Voronoi diagram</a></li>
+          <li><a href="./primebble/index.html" class="menu_link">Primebble</a></li>
+          <li><a href="./miscellanea/generador-fitxes/index.html" class="menu_link">Generador de fitxes de lectura</a></li>
+          <li><a href="./interesting/index.html" class="menu_link">Interesting websites</a></li>
+        </ul>
+      </aside>
+      <div id="clear"></div>
+    </div>
+    <div id="main_content_bottom"></div>
+    <div id="footer"><strong>Last update: 2026-11-30</strong> | Jordi-Lluís Figueras</div>
+  </div>
 </body>
-
 </html>
