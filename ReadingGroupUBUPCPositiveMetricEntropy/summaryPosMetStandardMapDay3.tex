@@ -1,0 +1,295 @@
+% Compile twice with pdfLaTeX. The figure is drawn in TikZ.
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[english]{babel}
+\usepackage{microtype}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{geometry}
+\usepackage{tikz}
+\usepackage[hidelinks]{hyperref}
+\geometry{a4paper,margin=24mm,headheight=14pt}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt plus 1pt minus 1pt}
+\allowdisplaybreaks[1]
+\raggedbottom
+
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\T}{\mathbb{T}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\D}{\mathcal{D}}
+\newcommand{\A}{\mathcal{A}}
+\newcommand{\U}{\mathcal{U}}
+\newcommand{\EE}{\mathbb{E}}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\DeclareMathOperator{\Law}{Law}
+\newtheorem*{localtests}{Lemma 6.5 (Bounds for local tests)}
+\newtheorem*{affinity}{Lemma 6.6 (Detection of affinity)}
+\newcommand{\seminarurl}{https://kaminoite.github.io/jordilluisfigueras/ReadingGroupUBUPCPositiveMetricEntropy}
+\newcommand{\paperurl}{https://github.com/openai/math/blob/main/preprints/Positive-Metric-Entropy-for-the-Standard-Map-at-Large-Parameters-September-23-2026/paper.pdf}
+\hypersetup{pdftitle={Positive Metric Entropy for the Standard Map. Day 3. Local tests for affinity and the Gromov product},pdfauthor={Reading Group UB-UPC}}
+
+\title{\vspace{-1.4em}\textbf{Positive Metric Entropy for the Standard Map}\\[4pt]
+  \large Day 3. Local tests for affinity and the Gromov product}
+\author{Reading Group UB-UPC}
+\date{2 December 2026}
+
+\begin{document}
+\maketitle
+\vspace{-1.2em}
+\begin{abstract}
+\noindent
+How can we tell whether a growth array has one constant speed? Bisecting an
+interval gives two tests, one for additivity of distances and one for equality
+of speeds. Lemmas~6.5 and~6.6 use them to bound the mass of compact sets of
+nonaffine arrays. The first test also has a geometric interpretation in terms
+of the Gromov product.
+\end{abstract}
+
+\section{What does one bisection measure?}
+Let $\D=\Z[1/2]$. Recall from Day~2 that $X$ consists of semimetrics on $\D$
+satisfying $d(s,t)\le |s-t|+2$, with the topology of pointwise convergence.
+Distinct times may have distance zero. The examples coming from the standard
+map are
+\[
+ g_n(s,t;z)=\frac{g(\lfloor ns\rfloor,\lfloor nt\rfloor;z)}{n},
+ \qquad g(i,j;z)=\log_M\norm{T_{i,j}(z)}, \qquad M=K+4.
+\]
+Here $T_{i,j}$ is the transfer matrix between integer times $i$ and $j$,
+$0\le g(i,j;z)\le |j-i|$, and $z$ is distributed according to normalized
+area on $\T^2$.
+
+Fix $I=[s,t]$ with $s,t\in\D$ and $s<t$. Write $p=t-s$, $m=(s+t)/2$,
+$I_\ell=[s,m]$ and $I_r=[m,t]$. For $d\in X$ define
+\begin{align*}
+ h(I)(d)&=1-\frac{d(s,t)}{p},\\
+ J(I)(d)&=h(I)(d)-\frac{h(I_\ell)(d)+h(I_r)(d)}{2}
+          =\frac{d(s,m)+d(m,t)-d(s,t)}{p},\\
+ V(I)(d)&=\bigl(h(I_\ell)(d)-h(I_r)(d)\bigr)^2 .
+\end{align*}
+Thus $J(I)$ is the triangle-inequality defect per unit length, and $V(I)$ is
+the squared difference of the two half-interval speeds. Both are continuous
+and nonnegative on $X$. The shortfall $h(I)$ can be negative on $X$.
+For a sampled array $g_n$, if $ns,nt\in\Z$, the integer-time bound gives
+$0\le h(I)(g_n)\le1$. If $nm\in\Z$ as well, the same holds on both halves.
+
+\subsection*{Two ways an interval can fail the tests}\label{examples}
+Take $I=[-1,1]$ and $d(u,v)=|f(u)-f(v)|$. The following two paths distinguish
+the roles of $J$ and $V$.
+\begin{center}
+\renewcommand{\arraystretch}{1.2}
+\begin{tabular}{@{}lccccc@{}}
+\hline
+$f(u)$ & $d(-1,0)$ & $d(0,1)$ & $d(-1,1)$ & $J(I)$ & $V(I)$\\
+\hline
+$|u|$          & $1$ & $1$ & $0$ & $1$ & $0$\\
+$\max\{u,0\}$  & $0$ & $1$ & $1$ & $0$ & $1$\\
+\hline
+\end{tabular}
+\end{center}
+The first path retraces its steps at unit speed. The second stands still on
+the left half and moves at unit speed on the right.
+
+\newpage
+\section{Bounds at the critical scales}
+Write $e_q=\EE[1-g(0,q;z)/q]$ for the mean shortfall at integer time $q\ge1$.
+Suppose the standard map has zero metric entropy along a sequence
+$K\to\infty$, as in the contradiction argument of Day~2.
+Lemma~6.4 selects powers of two $n_0<N$ with $n_0\to\infty$ and
+$\varepsilon=e_N\to0$. For each fixed $j\in\Z$,
+\[
+ e_{2^j n_0}=o(\varepsilon),\qquad e_{2^j N}=O_j(\varepsilon).
+\]
+In this section $\sum_n$ runs over powers of two $n_0\le n<N$. Recall the
+three measures
+\[
+ \mu_K=\varepsilon^{-1}\sum_n\Law(g_n),\qquad
+ \xi_K=\varepsilon^{-1}\Law(g_{n_0}),\qquad
+ \nu_K=\varepsilon^{-1}\Law(g_N).
+\]
+
+\begin{localtests}
+Fix $I=[s,t]$ with dyadic endpoints and length $p=2^k$, $k\in\Z$. Then
+\begin{equation}\label{eq:mass}
+ \int_X \bigl(J(I)+V(I)\bigr)\,d\mu_K=O_I(1).
+\end{equation}
+Put $H_I=h(I)+J(I)+V(I)$. On individual scales, including $N$, we have
+\begin{equation}\label{eq:single}
+ \sup_{\substack{n_0\le n\le N\\ n\ \mathrm{a\ power\ of\ two}}}
+ \frac{\EE[H_I(g_n)]}{\varepsilon}=O_I(1),
+ \qquad
+ \frac{\EE[H_I(g_{n_0})]}{\varepsilon}=o(1).
+\end{equation}
+\end{localtests}
+
+\begin{proof}
+For sufficiently large $K$, the dyadic denominators of $s,m,t$ all divide
+$n_0$, so every scale in the lemma is aligned. Write $h_n=h(I)(g_n)$,
+$J_n=J(I)(g_n)$ and $V_n=V(I)(g_n)$. Stationarity of the growth array gives
+$\EE h_n=e_{pn}$. Each half has expected shortfall $e_{pn/2}$, so
+\[
+ \sum_n\EE J_n=\sum_n(e_{pn}-e_{pn/2})
+              =e_{pN/2}-e_{pn_0/2}=O_I(\varepsilon).
+\]
+To see why $V$ also sums over scales, set $a=h(I_\ell)(g_n)$,
+$b=h(I_r)(g_n)$ and $\bar h=(a+b)/2$. Since $0\le\bar h\le h_n\le1$,
+$h_n^2-\bar h^2=(h_n+\bar h)J_n\le2J_n$. Thus
+\[
+ \frac{V_n}{4}=\frac{a^2+b^2}{2}-\bar h^2
+       \le \frac{a^2+b^2}{2}-h_n^2+2J_n .
+\]
+Let $b_q=\EE[(1-g(0,q;z)/q)^2]$. We have $0\le b_q\le e_q$. Taking
+expectations and telescoping the second moments gives
+\[
+ \frac14\sum_n\EE V_n
+ \le b_{pn_0/2}-b_{pN/2}+2\sum_n\EE J_n=O_I(\varepsilon).
+\]
+Dividing the two sums by $\varepsilon$ proves \eqref{eq:mass}. At a single
+scale, $J_n\le h_n$ and $V_n=(a-b)^2\le a+b$, so
+$\EE[H_I(g_n)]\le 2e_{pn}+2e_{pn/2}$. Dyadic monotonicity
+$e_q\le e_{2q}$ bounds these terms by their values at $n=N$. At $n=n_0$
+both terms are $o(\varepsilon)$ by Lemma~6.4. This proves \eqref{eq:single}.
+\end{proof}
+
+\newpage
+\section{Which arrays do all the tests miss?}
+An affine array has one speed $w$ on the whole dyadic line. Write
+\[
+ \A=\{d_w:0\le w\le1\},\qquad d_w(s,t)=w|s-t|,\qquad
+ \U=X\setminus\A .
+\]
+Let $\mathcal I$ consist of all intervals $[s,s+2^k]$ with $s\in\D$ and
+$k\in\Z$. Every dyadic translate is allowed. For example, $[-1,1]$ belongs
+to $\mathcal I$ and detects the fold $u\mapsto |u|$ on page~\pageref{examples}.
+
+\begin{affinity}
+The tests have common zero set
+\begin{equation}\label{eq:zero}
+ \bigl\{d\in X:(J(I)+V(I))(d)=0\ \text{for every } I\in\mathcal I\bigr\}=\A .
+\end{equation}
+For each compact $F\subset\U$ there are $I_1,\ldots,I_b\in\mathcal I$
+and $c_F>0$ such that
+\begin{equation}\label{eq:cover}
+ \sum_{a=1}^b \bigl(J(I_a)+V(I_a)\bigr)(d)\ge c_F
+ \qquad\text{for all } d\in F .
+\end{equation}
+\end{affinity}
+
+\begin{proof}
+For $d_w$ every interval has shortfall $1-w$, so both tests vanish.
+Conversely, suppose their sum vanishes on every $I\in\mathcal I$.
+Nonnegativity gives $J(I)=V(I)=0$ separately. Fix $I=[s,t]$ and put
+$w_I=d(s,t)/(t-s)$. The equality $V(I)=0$ gives equal speeds on the two
+halves. The equality $J(I)=0$ makes their average equal to $w_I$. Repeating
+this argument on each half shows that every edge of every successive
+bisection has distance $w_I$ times its length.
+
+Take any dyadic $u<v$ in $I$. Both are nodes of a common subdivision, since
+$t-s$ is a power of two. Summing edge distances gives
+$d(u,v)\le w_I(v-u)$. Applying the triangle inequality from $s$ to $t$
+through $u$ and $v$ also gives
+\[
+ w_I(t-s)=d(s,t)\le d(s,u)+d(u,v)+d(v,t)
+          \le w_I(u-s)+d(u,v)+w_I(t-v).
+\]
+Hence $d(u,v)=w_I(v-u)$ throughout $I$. Every dyadic pair lies in some
+$[-2^j,2^j]$, $j\ge0$. Since all these intervals contain $0$ and $1$, their
+speeds coincide with $w=d(0,1)$. The ambient bound $wL\le L+2$ at arbitrarily large
+lengths $L$ yields $w\le1$. This proves \eqref{eq:zero}.
+
+Each $d\in F$ therefore has a positive test. Its positivity persists on
+an open neighbourhood of $d$ by continuity. A finite subcover selects
+$I_1,\ldots,I_b$, and the sum of those tests has a positive minimum on $F$.
+\end{proof}
+
+\subsection*{Local control of the measures}
+Integrating \eqref{eq:cover} and using Lemma~6.5 gives
+\[
+ c_F\,\mu_K(F)\le
+ \sum_{a=1}^b\int_X\bigl(J(I_a)+V(I_a)\bigr)\,d\mu_K=O_F(1).
+\]
+The individual-scale bounds likewise give $\nu_K(F)=O_F(1)$ and
+$\xi_K(F)=o(1)$, since the sampled shortfalls are nonnegative on these
+finitely many intervals once $K$ is large. Thus compact subsets of $\U$
+have uniformly bounded mass even though $\nu_K(X)=1/\varepsilon\to\infty$.
+
+\newpage
+\section{The Gromov product and the limiting arrays}
+Let $(Y,\rho)$ be a metric space and $v,x,y\in Y$. The Gromov product of
+$x,y$ based at $v$ is
+\begin{equation}\label{eq:product}
+ (x\mid y)_v=\frac{\rho(v,x)+\rho(v,y)-\rho(x,y)}{2}.
+\end{equation}
+It is the quantity denoted by $B_v(x,y)$ in the handwritten notes. The
+preprint uses $B_v(x,y)=2(x\mid y)_v$ in its equation~(6.22).
+
+In an $\R$-tree the three geodesics joining $v,x,y$ form a tripod. If $b$
+is its branch point, the paths from $v$ to $x$ and $y$ share exactly $[v,b]$.
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[x=1cm,y=1cm,line cap=round]
+  \coordinate (v) at (0,0);
+  \coordinate (b) at (0,1.08);
+  \coordinate (x) at (-1.75,2.04);
+  \coordinate (y) at (1.75,2.04);
+  \draw[line width=.8pt] (x)--(b)--(y);
+  \draw[line width=1.6pt] (v)--(b);
+  \path (b)--(x) node[midway,above] {$a$};
+  \path (b)--(y) node[midway,above] {$c$};
+  \path (v)--(b) node[midway,left] {$r$};
+  \foreach \pt in {v,b,x,y} \fill (\pt) circle (1.55pt);
+  \node[below] at (v) {$v$};
+  \node[right=2pt] at (b) {$b$};
+  \node[above left] at (x) {$x$};
+  \node[above right] at (y) {$y$};
+\end{tikzpicture}
+\caption{With the indicated edge lengths, $(x\mid y)_v=
+\tfrac12\bigl((r+a)+(r+c)-(a+c)\bigr)=r=\rho(v,b)$.
+This is the distance from $v$ to the geodesic $[x,y]$ in the tree.}
+\label{fig:tripod}
+\end{figure}
+
+For the time array, take the base point to be the midpoint $m$ of $I=[s,t]$.
+The first local test then satisfies
+\[
+                 J(I)(d)=\frac{2(s\mid t)_m}{t-s}.
+\]
+In the tree picture, $(t-s)J(I)/2$ is the distance from the image of $m$
+to the geodesic joining the images of $s$ and $t$.
+
+\subsection*{Why the limit has \texorpdfstring{$\delta=0$}{delta = 0}}
+In the Gromov-product convention, $(Y,\rho)$ is $\delta$-hyperbolic if
+$\delta\ge0$ and for all $v,x,y,p\in Y$,
+\[
+ (x\mid y)_v\ge \min\bigl\{(x\mid p)_v,(p\mid y)_v\bigr\}-\delta .
+\]
+In a tree the two common initial segments along $[v,p]$ are nested. The
+shorter one also belongs to both $[v,x]$ and $[v,y]$, giving the inequality
+with $\delta=0$.
+
+For the unscaled growth array $g$, fix an integer base time $i$ and set
+$R_{jk}=M^{-2(j\mid k)_i}$, using $g$ in \eqref{eq:product}. Lemma~6.1 gives
+$R_{jk}\le6\max\{R_{j\ell},R_{\ell k}\}$ on every orbit. Applying
+$-\tfrac12\log_M$ and dividing by $n$ gives the four-point inequality for
+$g_n$ with
+\[
+ \delta_n=\frac{\log_M 6}{2n}\le\frac{\log_M 6}{2n_0}\longrightarrow0 .
+\]
+A strict violation at a dyadic quadruple persists with a positive margin
+on a neighbourhood of the array. All sampled arrays avoid that neighbourhood
+once $K$ is large. Thus the vague limits $\mu,\nu$ on $\U$ in
+Proposition~6.7 are supported on arrays satisfying the inequality with
+$\delta=0$. Identifying times at zero distance gives a metric space with
+this same property.
+
+\medskip
+\textbf{Reading.}
+\href{\seminarurl/summaryPosMetStandardMapDay2.pdf}{Reading Group UB-UPC,
+\emph{Day 2 notes}} (critical scales and laws of growth arrays).
+\href{\paperurl}{OpenAI, \emph{Positive Metric Entropy for the Standard Map
+at Large Parameters}} (23 September 2026), Lemmas~6.1, 6.5--6.6 and
+Proposition~6.7. The \href{\seminarurl/}{third seminar meeting} was led by
+Kostiantyn Drach at the Universitat de Barcelona.
+
+\end{document}
